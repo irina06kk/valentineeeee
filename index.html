@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+body{
+margin:0;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(#ffb6d9,#ff69b4);
+font-family:Arial;
+text-align:center;
+}
+h1{color:white;text-shadow:2px 2px 5px #ff1493;}
+button{
+padding:15px 30px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+}
+#yes{background:#ff1493;color:white;}
+#no{
+background:#666;
+color:white;
+position:absolute;
+transition:all 0.4s ease;
+}
+.heart{
+position:absolute;
+font-size:20px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+<body>
+
+<h1>maylis ❤️ veux-tu être ma Valentine ?</h1>
+
+<button id="yes" onclick="document.body.innerHTML='<h1 style=color:white>💖 Yes merci misss 💖</h1>'">Oui</button>
+<button id="no">Non</button>
+
+<script>
+let n=document.getElementById("no");
+
+n.addEventListener("mouseenter",()=>{
+let x=Math.random()*(window.innerWidth-100);
+let y=Math.random()*(window.innerHeight-50);
+n.style.left=x+"px";
+n.style.top=y+"px";
+});
+
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.innerHTML="💖";
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=3+Math.random()*5+"s";
+document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
